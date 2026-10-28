@@ -14,6 +14,11 @@ Cualquiera con miles de fotos y el teléfono lleno, que quiere limpiar en ratito
 4. **Nada sale del teléfono.** Sin cuentas, sin servidor, sin analítica. Las decisiones se guardan en un JSON local.
 5. **Solo fotos** (no videos) en la versión 1. Orden de Revisar: la más nueva primero.
 
+## Arranque
+
+- **Splash** cada vez que se abre la app: "Con ♥ para mi amor" (la app es un regalo para la novia del autor). Bloque P4.
+- **Tutorial** solo la primera vez: cómo se desliza, práctica con una tarjeta de ejemplo, "nada se borra sin ti", y al final el permiso de Fotos. Bloque P4.
+
 ## Secciones (pestañas)
 
 | Pestaña | Qué hace | Bloque |

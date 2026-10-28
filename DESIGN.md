@@ -38,6 +38,10 @@ colors:
   dark-danger-text: "#FF8A7A"
   dark-success-soft: "#1D2E22"
   dark-success-text: "#8FD6A6"
+  love: "#E0405E"
+  love-soft: "#FDE8EC"
+  dark-love: "#FF7A90"
+  dark-love-soft: "#3A1A22"
 typography:
   display:
     fontFamily: "Nunito, ui-rounded, system-ui, sans-serif"
@@ -155,6 +159,7 @@ Los mismos tokens que AyeKitchen (tabla del frontmatter, en `Assets.xcassets` co
 - **Se queda = éxito** (`success-soft` + `success-text`, ícono corazón). Verde solo para esto.
 - **Por borrar = advertencia** (`warning-soft` + `warning-text`, ícono ✕). No es rojo a propósito: todavía no se borra nada.
 - **Peligro** (`danger-soft` #FDECEA + `danger-text` #A8261B, 6.6:1): **solo** el botón "Borrar todas", "Borrar esta foto" y el resultado de un borrado. Nunca en Revisar.
+- **Amor** (`love` #E0405E + `love-soft` #FDE8EC): **solo** el corazón del splash y su brillo. La app es un regalo; esta es la única excepción a "el rojo solo donde se borra".
 - Fondo `canvas-background`, tarjetas `surface-card`, textos `ink-primary` / `ink-muted` (gris más claro permitido para texto), bordes `border-line`.
 
 ### Named Rules
@@ -204,6 +209,14 @@ En Por borrar, arriba de la cuadrícula: tarjeta crema con "N fotos · 1.2 GB" y
 ### Estadísticas
 
 Una tarjeta crema protagonista ("Liberaste 1.8 GB" + una equivalencia divertida) y después secciones con `RowGroup` (filas con ícono, texto y número a la derecha). Barra de espacio del teléfono con dos colores de la paleta y texto. Nada de cuadrículas de cuatro números grandes tipo tablero.
+
+### Splash (componente firma)
+
+Fondo `canvas-background` (igual que la pantalla de arranque del sistema, para que no haya salto de color). Al centro, el símbolo de la app: dos tarjetas redondas apiladas (`accent-soft-strong` atrás, `accent-fill` adelante) que se abren en abanico a los lados y dejan ver un corazón `love` que late dos veces sobre un brillo `love-soft`. Debajo, "Con ♥ para mi amor" en Title 2 heavy (el ♥ es `heart.fill` en `love`, en línea con el texto) y "AyePhotos" en Footnote heavy `ink-muted`. Dura ~2 s, se salta tocando y se funde con la app.
+
+### Tutorial del primer inicio
+
+Páginas a pantalla completa sobre `canvas-background`, una idea por página, ilustración grande arriba, título Title heavy, texto Body `ink-muted`, botón principal abajo. Incluye una tarjeta de práctica que se desliza de verdad con el mismo gesto de Revisar. Termina pidiendo el permiso de Fotos.
 
 ## Motion
 
