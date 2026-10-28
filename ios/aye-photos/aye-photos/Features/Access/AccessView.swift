@@ -26,7 +26,7 @@ struct AccessView: View {
 
                 VStack(alignment: .leading, spacing: Spacing.md) {
                     point("hand.draw", "Derecha: se queda. Izquierda: por borrar.")
-                    point("arrow.uturn.backward", "Te equivocaste? Lo deshaces o lo mueves después.")
+                    point("arrow.uturn.backward", "¿Te equivocaste? Lo deshaces o lo mueves después.")
                     point("lock", "Tus fotos nunca salen de tu teléfono.")
                 }
                 .softCard()

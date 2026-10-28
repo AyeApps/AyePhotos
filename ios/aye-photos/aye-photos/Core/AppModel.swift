@@ -26,9 +26,23 @@ final class AppModel {
         Array(library.allIDs.lazy.filter { self.decisions.decision(for: $0) == nil }.prefix(limit))
     }
 
+    /// Se lee en cada cuadro del swipe: se recuerda mientras no cambien la fototeca ni el número
+    /// de decisiones (mover entre listas no cambia cuántas fotos faltan).
     var pendingCount: Int {
-        library.allIDs.reduce(0) { $0 + (decisions.decision(for: $1) == nil ? 1 : 0) }
+        let key = PendingKey(revision: library.revision, decided: decisions.entries.count, total: library.allIDs.count)
+        if let pendingCache, pendingCache.key == key { return pendingCache.value }
+        let value = library.allIDs.reduce(0) { $0 + (decisions.decision(for: $1) == nil ? 1 : 0) }
+        pendingCache = (key, value)
+        return value
     }
+
+    private struct PendingKey: Equatable {
+        let revision: Int
+        let decided: Int
+        let total: Int
+    }
+
+    @ObservationIgnored private var pendingCache: (key: PendingKey, value: Int)?
 
     var reviewedFraction: Double {
         let total = library.allIDs.count
