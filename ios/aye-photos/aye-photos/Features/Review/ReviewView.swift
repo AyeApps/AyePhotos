@@ -17,6 +17,10 @@ struct ReviewView: View {
     @State private var entryOpacity: Double = 1.0
     @State private var isPastThreshold: Bool = false
 
+    private var isDragging: Bool {
+        dragOffset != .zero
+    }
+
     // Disparadores de respuesta háptica
     @State private var sensoryThresholdTrigger: Bool = false
     @State private var sensoryDecisionTrigger: Bool = false
@@ -24,7 +28,7 @@ struct ReviewView: View {
     var body: some View {
         NavigationStack {
             Group {
-                if appModel.pendingCount == 0 || model.cardIDs.isEmpty {
+                if model.cardIDs.isEmpty {
                     emptyStateView
                 } else {
                     reviewContentView
@@ -41,12 +45,27 @@ struct ReviewView: View {
             .task {
                 model.bind(appModel)
             }
+            .onAppear {
+                handleAppear()
+            }
+            .onChange(of: appModel.pendingCount) { _, _ in
+                if model.cardIDs.isEmpty {
+                    model.refresh()
+                }
+            }
             .onChange(of: appModel.library.revision) { _, _ in
                 model.refresh()
             }
             .onDisappear {
                 model.stopPrefetch()
             }
+        }
+    }
+
+    private func handleAppear() {
+        model.bind(appModel)
+        if !model.isAnimatingExit && !isDragging {
+            model.refresh()
         }
     }
 

@@ -45,39 +45,50 @@ struct ReviewCardView: View {
         }
     }
 
+    @ViewBuilder
     private var bottomBar: some View {
-        VStack(alignment: .leading, spacing: Spacing.xs) {
-            let isFav = library.isFavorite(id)
-            let isScreenshot = library.isScreenshot(id)
-            if isFav || isScreenshot {
-                HStack(spacing: Spacing.xs) {
-                    if isFav {
-                        Chip("Favorita", tone: .kept, systemImage: "star.fill")
-                    }
-                    if isScreenshot {
-                        Chip("Captura de pantalla", tone: .neutral, systemImage: "camera.viewfinder")
+        let isFav = library.isFavorite(id)
+        let isScreenshot = library.isScreenshot(id)
+        let hasChips = isFav || isScreenshot
+        let dateText = formattedDate
+
+        if hasChips || dateText != nil {
+            VStack(alignment: .leading, spacing: Spacing.xs) {
+                if hasChips {
+                    HStack(spacing: Spacing.xs) {
+                        if isFav {
+                            Chip("Favorita", tone: .kept, systemImage: "star.fill")
+                        }
+                        if isScreenshot {
+                            Chip("Captura de pantalla", tone: .neutral, systemImage: "camera.viewfinder")
+                        }
                     }
                 }
-            }
 
-            Text(formattedDate)
-                .font(.headline)
-                .foregroundStyle(.inkPrimary)
+                if let dateText {
+                    Text(dateText)
+                        .font(.headline)
+                        .foregroundStyle(.inkPrimary)
+                }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(Spacing.lg)
+            .background(.regularMaterial)
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(Spacing.lg)
-        .background(.regularMaterial)
     }
 
-    private var formattedDate: String {
+    private var formattedDate: String? {
         if let date = library.creationDate(for: id) {
             return Self.dateFormatter.string(from: date)
         }
-        return "12 de marzo de 2024"
+        return nil
     }
 
     private var accessibilityLabel: String {
-        "Foto del \(formattedDate)"
+        if let formattedDate {
+            return "Foto del \(formattedDate)"
+        }
+        return "Foto sin fecha"
     }
 
     private var stampDecision: Decision? {

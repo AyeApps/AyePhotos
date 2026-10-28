@@ -15,23 +15,28 @@ final class StatsModel {
 
     @ObservationIgnored private var calculationTask: Task<Void, Never>?
 
-    init() {
-        self.storage = DeviceStorage.current()
+    init(pendingBytes: Int64? = nil, flaggedBytes: Int64? = nil, storage: DeviceStorage? = nil) {
+        self.pendingBytes = pendingBytes
+        self.flaggedBytes = flaggedBytes
+        self.storage = storage ?? DeviceStorage.current()
     }
 
     /// Recalcula los tamaños en bytes y el almacenamiento del teléfono.
     /// Si hay un cálculo previo en curso, se cancela de inmediato.
+    /// Conserva los valores anteriores hasta que llegan los nuevos para evitar parpadeos.
     func calculate(library: PhotoLibrary, decisions: DecisionStore) async {
         calculationTask?.cancel()
 
         isCalculating = true
-        pendingBytes = nil
-        flaggedBytes = nil
 
         let task = Task {
+            if Task.isCancelled { return }
+
             let allIDs = library.allIDs
             let pendingIDs = allIDs.filter { decisions.decision(for: $0) == nil }
             let flaggedIDs = decisions.ids(.flagged)
+
+            if Task.isCancelled { return }
 
             async let pendingTotal = AssetBytes.total(of: pendingIDs)
             async let flaggedTotal = AssetBytes.total(of: flaggedIDs)
