@@ -29,7 +29,7 @@ struct SplashView: View {
             finish()
         }
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("Con amoe, para mi amoe. AyePhotos")
+        .accessibilityLabel("Con amor, para mi amoe. AyePhotos")
         .sensoryFeedback(.impact(weight: .light), trigger: hapticTrigger)
         .task {
             if reduceMotion {

@@ -14,7 +14,7 @@ struct SplashSymbolView: View {
 
     @ScaledMetric(relativeTo: .body) private var cardWidth: CGFloat = 92
     @ScaledMetric(relativeTo: .body) private var cardHeight: CGFloat = 120
-    @ScaledMetric(relativeTo: .body) private var glowSize: CGFloat = 72
+    @ScaledMetric(relativeTo: .body) private var glowSize: CGFloat = 84
 
     var body: some View {
         ZStack {
@@ -25,7 +25,14 @@ struct SplashSymbolView: View {
                 .rotationEffect(backCardAngle)
                 .offset(x: backCardOffsetX)
 
-            // Brillo y corazón entre las tarjetas
+            // Tarjeta de adelante
+            RoundedRectangle(cornerRadius: 22)
+                .fill(.accentFill)
+                .frame(width: cardWidth, height: cardHeight)
+                .rotationEffect(frontCardAngle)
+                .offset(x: frontCardOffsetX)
+
+            // Brillo y corazón sobre las dos tarjetas
             ZStack {
                 Circle()
                     .fill(.loveSoft)
@@ -38,13 +45,6 @@ struct SplashSymbolView: View {
                     .foregroundStyle(.love)
                     .scaleEffect(heartScale)
             }
-
-            // Tarjeta de adelante
-            RoundedRectangle(cornerRadius: 22)
-                .fill(.accentFill)
-                .frame(width: cardWidth, height: cardHeight)
-                .rotationEffect(frontCardAngle)
-                .offset(x: frontCardOffsetX)
         }
         .scaleEffect(cardsScale)
         .frame(width: cardWidth + 60, height: cardHeight + 20)
