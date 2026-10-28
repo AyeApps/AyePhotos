@@ -137,12 +137,10 @@ final class PhotoLibrary {
         }
     }
 
-    #if DEBUG
     /// Sin fototeca: ids inventados que `AssetImage` dibuja como recuadros de color.
     init(previewIDs: [String], access: Access = .authorized) {
         isPreview = true
         self.access = access
         allIDs = previewIDs
     }
-    #endif
 }

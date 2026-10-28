@@ -203,7 +203,6 @@ final class DecisionStore {
     }
 }
 
-#if DEBUG
 extension DecisionStore {
     /// Solo en memoria, con decisiones y estadísticas de ejemplo para previews.
     static func preview(kept: [String] = [], flagged: [String] = [], stats: LifetimeStats = .preview) -> DecisionStore {
@@ -236,4 +235,3 @@ extension LifetimeStats {
         return s
     }
 }
-#endif

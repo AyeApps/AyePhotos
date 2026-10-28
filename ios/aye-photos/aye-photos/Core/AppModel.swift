@@ -69,7 +69,6 @@ final class AppModel {
     }
 }
 
-#if DEBUG
 extension AppModel {
     /// Para previews: 40 fotos inventadas, 8 en Se queda y 6 en Por borrar.
     static func preview(pending: Int = 26, kept: Int = 8, flagged: Int = 6, stats: LifetimeStats = .preview) -> AppModel {
@@ -82,4 +81,3 @@ extension AppModel {
         )
     }
 }
-#endif
