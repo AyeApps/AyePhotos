@@ -36,12 +36,18 @@ nonisolated struct LifetimeStats: Codable, Sendable, Equatable {
 /// Todo se identifica por `PHAsset.localIdentifier`.
 @Observable
 final class DecisionStore {
-    private(set) var entries: [String: DecisionEntry] = [:]
+    private(set) var entries: [String: DecisionEntry] = [:] {
+        didSet { listCache = [:] }
+    }
     private(set) var stats = LifetimeStats()
     /// Ids que se deslizaron en Revisar, el último al final. No se guarda en disco.
     private(set) var undoStack: [String] = []
 
     @ObservationIgnored private let fileURL: URL?
+    /// Las listas ya ordenadas: las pantallas las piden en cada redibujado.
+    @ObservationIgnored private var listCache: [Decision: [String]] = [:]
+    @ObservationIgnored private var saveTask: Task<Void, Never>?
+    @ObservationIgnored private var hasUnsavedChanges = false
 
     /// `fileURL` nil = solo en memoria (previews).
     init(fileURL: URL? = DecisionStore.defaultFileURL) {
@@ -61,14 +67,19 @@ final class DecisionStore {
 
     /// Ids con esa decisión, del más reciente al más viejo.
     func ids(_ decision: Decision) -> [String] {
-        entries
+        // Leer `entries` antes del caché mantiene a la pantalla observando los cambios.
+        let entries = self.entries
+        if let cached = listCache[decision] { return cached }
+        let list = entries
             .filter { $0.value.decision == decision }
             .sorted { $0.value.decidedAt > $1.value.decidedAt }
             .map(\.key)
+        listCache[decision] = list
+        return list
     }
 
     func count(_ decision: Decision) -> Int {
-        entries.values.reduce(0) { $0 + ($1.decision == decision ? 1 : 0) }
+        ids(decision).count
     }
 
     var canUndo: Bool { !undoStack.isEmpty }
@@ -160,6 +171,7 @@ final class DecisionStore {
         stats.cleanupCount += 1
         stats.biggestCleanupBytes = max(stats.biggestCleanupBytes, bytes)
         save()
+        flush()
     }
 
     /// Quita decisiones de fotos que ya no existen (se borraron fuera de la app).
@@ -185,10 +197,39 @@ final class DecisionStore {
         stats = snapshot.stats
     }
 
+    /// Junta los cambios de un segundo y los escribe fuera del hilo principal, para que
+    /// deslizar no se trabe cuando ya hay miles de decisiones.
     private func save() {
-        guard let fileURL else { return }
+        guard fileURL != nil else { return }
+        hasUnsavedChanges = true
+        guard saveTask == nil else { return }
+        saveTask = Task { [weak self] in
+            try? await Task.sleep(for: .seconds(1))
+            guard !Task.isCancelled else { return }
+            self?.writePending()
+        }
+    }
+
+    private func writePending() {
+        saveTask = nil
+        guard hasUnsavedChanges, let fileURL else { return }
+        hasUnsavedChanges = false
+        let snapshot = Snapshot(entries: entries, stats: stats)
+        Self.writer.async { Self.write(snapshot, to: fileURL) }
+    }
+
+    /// Escribe ya lo pendiente y espera. Se llama al salir de la app y después de borrar.
+    func flush() {
+        saveTask?.cancel()
+        writePending()
+        Self.writer.sync {}
+    }
+
+    private nonisolated static let writer = DispatchQueue(label: "com.ayeapps.ayephotos.decisions", qos: .utility)
+
+    private nonisolated static func write(_ snapshot: Snapshot, to fileURL: URL) {
         do {
-            let data = try JSONEncoder().encode(Snapshot(entries: entries, stats: stats))
+            let data = try JSONEncoder().encode(snapshot)
             try FileManager.default.createDirectory(
                 at: fileURL.deletingLastPathComponent(), withIntermediateDirectories: true)
             try data.write(to: fileURL, options: .atomic)

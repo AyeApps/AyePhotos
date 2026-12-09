@@ -14,13 +14,9 @@ enum ImageLoader {
 
     /// Imágenes sucesivas (borrosa → final) de una foto.
     nonisolated static func images(for asset: PHAsset, targetSize: CGSize, contentMode: PHImageContentMode) -> AsyncStream<UIImage> {
-        AsyncStream { continuation in
-            let options = PHImageRequestOptions()
-            options.deliveryMode = .opportunistic
-            options.isNetworkAccessAllowed = true
-            options.resizeMode = .fast
+        AsyncStream(bufferingPolicy: .bufferingNewest(1)) { continuation in
             let requestID = manager.requestImage(
-                for: asset, targetSize: targetSize, contentMode: contentMode, options: options
+                for: asset, targetSize: targetSize, contentMode: contentMode, options: requestOptions()
             ) { image, info in
                 if let image { continuation.yield(image) }
                 let degraded = (info?[PHImageResultIsDegradedKey] as? Bool) ?? false
@@ -34,14 +30,22 @@ enum ImageLoader {
     /// Precarga las siguientes fotos de Revisar para que el swipe no espere.
     static func prefetch(_ assets: [PHAsset], targetSize: CGSize) {
         guard !assets.isEmpty else { return }
-        let options = PHImageRequestOptions()
-        options.isNetworkAccessAllowed = true
-        manager.startCachingImages(for: assets, targetSize: targetSize, contentMode: .aspectFill, options: options)
+        manager.startCachingImages(for: assets, targetSize: targetSize, contentMode: .aspectFill, options: requestOptions())
     }
 
     static func stopPrefetching(_ assets: [PHAsset], targetSize: CGSize) {
         guard !assets.isEmpty else { return }
-        manager.stopCachingImages(for: assets, targetSize: targetSize, contentMode: .aspectFill, options: nil)
+        manager.stopCachingImages(for: assets, targetSize: targetSize, contentMode: .aspectFill, options: requestOptions())
+    }
+
+    /// Las mismas opciones para pedir y precargar: si difieren, lo precargado no se usa
+    /// y cada foto se decodifica dos veces.
+    private nonisolated static func requestOptions() -> PHImageRequestOptions {
+        let options = PHImageRequestOptions()
+        options.deliveryMode = .opportunistic
+        options.isNetworkAccessAllowed = true
+        options.resizeMode = .fast
+        return options
     }
 }
 

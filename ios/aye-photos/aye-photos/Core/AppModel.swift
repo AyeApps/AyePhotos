@@ -16,9 +16,6 @@ final class AppModel {
                 self.decisions.prune(keeping: existing)
             }
         }
-        if library.access == .authorized {
-            decisions.prune(keeping: Set(library.allIDs))
-        }
     }
 
     /// Fotos sin decisión, en el orden de Revisar (la más nueva primero).
@@ -64,6 +61,7 @@ final class AppModel {
         let bytes = await AssetBytes.total(of: targets)
         guard try await library.delete(ids: targets) else { return .cancelled }
         decisions.recordDeletion(ids: targets, bytes: bytes)
+        library.forget(targets)
         library.reload()
         return .deleted(count: targets.count, bytes: bytes)
     }
