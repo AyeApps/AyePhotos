@@ -1,10 +1,10 @@
 import UIKit
 
 /// Decide cuándo pedir la valoración de App Store: una sola vez en la vida de la instalación,
-/// cuando un deslizamiento en Revisar deja el total en 5 o más.
+/// cuando un deslizamiento en Revisar deja el total en 15 o más.
 enum ReviewPrompt {
     static let key = "review.requested"
-    static let minimumSwipes = 5
+    static let minimumSwipes = 15
 
     static func shouldRequest(swipeCount: Int, defaults: UserDefaults = .standard) -> Bool {
         !defaults.bool(forKey: key) && swipeCount >= minimumSwipes
