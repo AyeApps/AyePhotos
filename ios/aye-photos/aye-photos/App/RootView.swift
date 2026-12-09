@@ -31,7 +31,7 @@ struct RootView: View {
 
             if showsSplash {
                 SplashView {
-                    withAnimation(.smooth(duration: 0.45)) { showsSplash = false }
+                    withAnimation(.smooth(duration: 0.2)) { showsSplash = false }
                 }
                 .transition(.opacity)
                 .zIndex(1)
