@@ -212,7 +212,7 @@ Una tarjeta crema protagonista ("Liberaste 1.8 GB" + una equivalencia divertida)
 
 ### Splash (componente firma)
 
-Fondo `canvas-background` (igual que la pantalla de arranque del sistema, para que no haya salto de color). Al centro, el símbolo de la app: dos tarjetas redondas apiladas (`accent-soft-strong` atrás, `accent-fill` adelante) que se abren en abanico a los lados y dejan ver un corazón `love` que late una vez sobre un brillo `love-soft`. Debajo, "AyePhotos" en Title 2 heavy y "Limpia tus fotos deslizando" en Subheadline `ink-secondary`. Dura menos de 1 s, se salta tocando y se funde con la app.
+Fondo `canvas-background` (igual que la pantalla de arranque del sistema, para que no haya salto de color). Al centro, el símbolo de la app: dos tarjetas redondas apiladas (`accent-soft-strong` atrás, `accent-fill` adelante) que se abren en abanico a los lados y dejan ver un corazón `love` que late una vez sobre un brillo `love-soft`. Debajo, "AyePhotos" en Title 2 heavy y "Limpieza de fotos al deslizar" en Subheadline `ink-secondary`. Dura menos de 1 s, se salta tocando y se funde con la app.
 
 ### Tutorial del primer inicio
 

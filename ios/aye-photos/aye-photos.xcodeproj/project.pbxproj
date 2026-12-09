@@ -258,7 +258,7 @@
 				INFOPLIST_KEY_CFBundleDisplayName = AyePhotos;
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
-				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "AyePhotos necesita ver tus fotos para que decidas cuáles se quedan y cuáles se borran. Tus fotos nunca salen de tu teléfono.";
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "El acceso a las fotos permite elegir cuáles se quedan y cuáles se borran. Las fotos nunca salen del teléfono.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
@@ -304,7 +304,7 @@
 				INFOPLIST_KEY_CFBundleDisplayName = AyePhotos;
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
-				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "AyePhotos necesita ver tus fotos para que decidas cuáles se quedan y cuáles se borran. Tus fotos nunca salen de tu teléfono.";
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "El acceso a las fotos permite elegir cuáles se quedan y cuáles se borran. Las fotos nunca salen del teléfono.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;

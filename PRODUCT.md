@@ -16,7 +16,7 @@ Cualquiera con miles de fotos y el teléfono lleno, que quiere limpiar en ratito
 
 ## Arranque
 
-- **Splash** muy corto (menos de un segundo) con el símbolo, "AyePhotos" y "Limpia tus fotos deslizando". La app es para cualquiera y se publica gratis en la App Store (antes llevaba una dedicatoria; se quitó el 2026-12-09, bloque P6).
+- **Splash** muy corto (menos de un segundo) con el símbolo, "AyePhotos" y "Limpieza de fotos al deslizar". La app es para cualquiera y se publica gratis en la App Store (antes llevaba una dedicatoria; se quitó el 2026-12-09, bloque P6).
 - **Tutorial** solo la primera vez: cómo se desliza, práctica con una tarjeta de ejemplo, "nada se borra sin ti", y al final el permiso de Fotos. Bloque P4.
 
 ## Secciones (pestañas)
