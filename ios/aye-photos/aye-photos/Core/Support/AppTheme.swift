@@ -1,0 +1,48 @@
+import SwiftUI
+import UIKit
+
+/// Tema elegido en Ajustes. Se guarda como texto en `AppTheme.storageKey`.
+enum AppTheme: String, CaseIterable, Identifiable {
+    case system
+    case light
+    case dark
+
+    static let storageKey = "appearance.theme"
+
+    var id: String { rawValue }
+
+    var title: String {
+        switch self {
+        case .system: "Sistema"
+        case .light: "Claro"
+        case .dark: "Oscuro"
+        }
+    }
+
+    /// Un valor guardado desconocido se trata como Sistema.
+    init(storedValue: String) {
+        self = AppTheme(rawValue: storedValue) ?? .system
+    }
+
+    /// Aplica el tema a todas las ventanas de la app con un solo cruce de disolución, para que la
+    /// hoja de Ajustes y la pantalla de fondo cambien juntas.
+    static func apply(_ theme: AppTheme, animated: Bool) {
+        let style: UIUserInterfaceStyle = switch theme {
+        case .system: .unspecified
+        case .light: .light
+        case .dark: .dark
+        }
+        let windows = UIApplication.shared.connectedScenes
+            .compactMap { $0 as? UIWindowScene }
+            .flatMap(\.windows)
+        for window in windows where window.overrideUserInterfaceStyle != style {
+            if animated {
+                UIView.transition(with: window, duration: 0.3, options: [.transitionCrossDissolve, .allowUserInteraction]) {
+                    window.overrideUserInterfaceStyle = style
+                }
+            } else {
+                window.overrideUserInterfaceStyle = style
+            }
+        }
+    }
+}

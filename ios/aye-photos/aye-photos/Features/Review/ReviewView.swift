@@ -8,6 +8,7 @@ struct ReviewView: View {
     @Environment(\.displayScale) private var displayScale
 
     @State private var model = ReviewModel()
+    @State private var showsSettings = false
 
     // Estados del gesto de arrastre y animaciones
     @State private var dragOffset: CGSize = .zero
@@ -39,6 +40,12 @@ struct ReviewView: View {
                 ToolbarItem(placement: .topBarLeading) {
                     undoButton
                 }
+                ToolbarItem(placement: .topBarTrailing) {
+                    settingsButton
+                }
+            }
+            .sheet(isPresented: $showsSettings) {
+                SettingsView()
             }
             .sensoryFeedback(.selection, trigger: sensoryThresholdTrigger)
             .sensoryFeedback(.impact(weight: .medium), trigger: sensoryDecisionTrigger)
@@ -83,6 +90,16 @@ struct ReviewView: View {
             .foregroundStyle(.tint)
         }
         .disabled(!appModel.decisions.canUndo || model.isAnimatingExit)
+    }
+
+    private var settingsButton: some View {
+        Button {
+            showsSettings = true
+        } label: {
+            Image(systemName: "gearshape")
+                .foregroundStyle(.tint)
+        }
+        .accessibilityLabel("Ajustes")
     }
 
     // MARK: - Contenido principal

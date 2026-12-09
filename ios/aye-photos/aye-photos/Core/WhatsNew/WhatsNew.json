@@ -1,0 +1,13 @@
+[
+  {
+    "version": "1.0",
+    "date": "2026-12-09",
+    "title": "Primera versión",
+    "showOnUpdate": true,
+    "items": [
+      { "icon": "hand.draw", "title": "Limpiar deslizando", "body": "A la derecha, la foto se queda. A la izquierda, pasa a Por borrar." },
+      { "icon": "checkmark.shield", "title": "Nada se borra sin confirmación", "body": "Después de borrar, hay 30 días para recuperar las fotos en Eliminado recientemente de Fotos." },
+      { "icon": "iphone", "title": "Todo se queda en el teléfono", "body": "No se necesitan cuentas ni internet." }
+    ]
+  }
+]
