@@ -159,7 +159,7 @@ Los mismos tokens que AyeKitchen (tabla del frontmatter, en `Assets.xcassets` co
 - **Se queda = éxito** (`success-soft` + `success-text`, ícono corazón). Verde solo para esto.
 - **Por borrar = advertencia** (`warning-soft` + `warning-text`, ícono ✕). No es rojo a propósito: todavía no se borra nada.
 - **Peligro** (`danger-soft` #FDECEA + `danger-text` #A8261B, 6.6:1): **solo** el botón "Borrar todas", "Borrar esta foto" y el resultado de un borrado. Nunca en Revisar.
-- **Amor** (`love` #E0405E + `love-soft` #FDE8EC): **solo** el corazón del splash y su brillo. Es el símbolo de la app; esta es la única excepción a "el rojo solo donde se borra".
+- **Amor** (`love` #E0405E + `love-soft` #FDE8EC): **solo** el corazón de la tarjeta de práctica "Una foto favorita" del tutorial. El ícono, el splash y la bienvenida no llevan corazón (2026-12-09).
 - Fondo `canvas-background`, tarjetas `surface-card`, textos `ink-primary` / `ink-muted` (gris más claro permitido para texto), bordes `border-line`.
 
 ### Named Rules
@@ -212,7 +212,7 @@ Una tarjeta crema protagonista ("Liberaste 1.8 GB" + una equivalencia divertida)
 
 ### Splash (componente firma)
 
-Fondo `canvas-background` (igual que la pantalla de arranque del sistema, para que no haya salto de color). Al centro, el símbolo de la app: dos tarjetas redondas apiladas (`accent-soft-strong` atrás, `accent-fill` adelante) que se abren en abanico a los lados y dejan ver un corazón `love` que late una vez sobre un brillo `love-soft`. Debajo, "AyePhotos" en Title 2 heavy y "Limpieza de fotos al deslizar" en Subheadline `ink-secondary`. Dura menos de 1 s, se salta tocando y se funde con la app.
+Fondo `canvas-background` (igual que la pantalla de arranque del sistema, para que no haya salto de color). Al centro, el símbolo de la app: dos tarjetas redondas apiladas (`accent-soft-strong` atrás, `accent-fill` adelante) que se abren en abanico a los lados; la de adelante lleva el símbolo de una foto en `accent-ink`. Debajo, "AyePhotos" en Title 2 heavy y "Limpieza de fotos al deslizar" en Subheadline `ink-secondary`. Dura menos de 1 s, se salta tocando y se funde con la app.
 
 ### Tutorial del primer inicio
 

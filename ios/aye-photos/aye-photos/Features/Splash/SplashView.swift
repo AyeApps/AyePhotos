@@ -1,14 +1,13 @@
 import SwiftUI
 
 /// Splash: símbolo, "AyePhotos" y para qué sirve. Bloque P6 (docs/agy/2026-12-09/P6-splash-para-todos.md).
-/// Las tarjetas se abren en abanico y el corazón late una vez.
+/// Las tarjetas se abren en abanico.
 /// Llama `onFinish` una sola vez al terminar (0.85 s, 0.55 s con Reducir movimiento) o al tocar.
 struct SplashView: View {
     let onFinish: () -> Void
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var hasAppeared = false
-    @State private var isBeating = false
     @State private var hasFinished = false
 
     var body: some View {
@@ -17,10 +16,7 @@ struct SplashView: View {
                 .ignoresSafeArea()
 
             VStack(spacing: Spacing.xxl) {
-                SplashSymbolView(
-                    isOpen: reduceMotion || hasAppeared,
-                    heartScale: isBeating ? 1.18 : 1.0
-                )
+                SplashSymbolView(isOpen: reduceMotion || hasAppeared)
                 textBlock
             }
             .opacity(hasAppeared ? 1 : 0)
@@ -31,9 +27,6 @@ struct SplashView: View {
         }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("AyePhotos. Limpieza de fotos al deslizar")
-        .sensoryFeedback(.impact(weight: .light), trigger: isBeating) { _, beating in
-            beating
-        }
         .task {
             do {
                 try await play()
@@ -64,12 +57,7 @@ struct SplashView: View {
             try await Task.sleep(for: .milliseconds(550))
         } else {
             withAnimation(.spring(duration: 0.4, bounce: 0.25)) { hasAppeared = true }
-            try await Task.sleep(for: .milliseconds(350))
-            // Un solo latido
-            withAnimation(.spring(duration: 0.15)) { isBeating = true }
-            try await Task.sleep(for: .milliseconds(150))
-            withAnimation(.spring(duration: 0.25, bounce: 0.3)) { isBeating = false }
-            try await Task.sleep(for: .milliseconds(350))
+            try await Task.sleep(for: .milliseconds(850))
         }
     }
 
