@@ -30,7 +30,11 @@ struct ReviewView: View {
         NavigationStack {
             Group {
                 if model.cardIDs.isEmpty {
-                    emptyStateView
+                    VStack(spacing: 0) {
+                        RemoteCardSlot()
+                        emptyStateView
+                            .frame(maxHeight: .infinity)
+                    }
                 } else {
                     reviewContentView
                 }
@@ -106,6 +110,8 @@ struct ReviewView: View {
 
     private var reviewContentView: some View {
         VStack(spacing: Spacing.md) {
+            RemoteCardSlot()
+
             if appModel.library.access == .limited {
                 Text("Solo aparecen las fotos compartidas con la app.")
                     .font(.footnote)

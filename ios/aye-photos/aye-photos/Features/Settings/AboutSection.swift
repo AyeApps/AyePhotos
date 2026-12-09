@@ -13,6 +13,7 @@ struct AboutSection: View {
             row("Compilación", value: AppInfo.build)
             row("Instalada el", value: AppInfo.installDate().map(AppInfo.format(date:)) ?? "No disponible")
             row("Última actualización", value: AppInfo.lastUpdateDate().map(AppInfo.format(date:)) ?? "No disponible")
+            UpdateStatusRow()
 
             if !whatsNew.entries.isEmpty {
                 Button {
