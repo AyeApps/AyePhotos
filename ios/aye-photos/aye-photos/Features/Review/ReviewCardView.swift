@@ -34,7 +34,13 @@ struct ReviewCardView: View {
                     .accessibilityHidden(true)
             }
         }
-        .shadow(color: Color.inkPrimary.opacity(0.12), radius: 16, x: 0, y: 8)
+        // Solo la de arriba lleva sombra. Sin `if`, para que la vista no cambie de identidad al subir.
+        .shadow(
+            color: isTopCard ? Color.inkPrimary.opacity(0.12) : .clear,
+            radius: isTopCard ? 16 : 0,
+            x: 0,
+            y: isTopCard ? 8 : 0
+        )
         .accessibilityElement(children: .combine)
         .accessibilityLabel(accessibilityLabel)
         .accessibilityAction(named: "Se queda") {
@@ -73,7 +79,7 @@ struct ReviewCardView: View {
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(Spacing.lg)
-            .background(.regularMaterial)
+            .background(.surfaceCard)
         }
     }
 

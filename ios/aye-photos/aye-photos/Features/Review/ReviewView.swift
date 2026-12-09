@@ -119,42 +119,18 @@ struct ReviewView: View {
             let cardSize = proxy.size
             let dragProgress = min(1.0, max(0.0, abs(dragOffset.width) / 110.0))
 
+            // Un solo ForEach por id: al decidir, la segunda tarjeta sube conservando su vista y su imagen.
+            let visibleIDs = Array(model.cardIDs.prefix(3))
+
             ZStack {
-                if model.cardIDs.count > 2 {
-                    ReviewCardView(id: model.cardIDs[2], isTopCard: false)
-                        .frame(width: cardSize.width, height: cardSize.height)
-                        .scaleEffect(0.90 + 0.05 * dragProgress)
-                        .offset(y: 20 - 10 * dragProgress)
-                        .accessibilityHidden(true)
-                }
-
-                if model.cardIDs.count > 1 {
-                    ReviewCardView(id: model.cardIDs[1], isTopCard: false)
-                        .frame(width: cardSize.width, height: cardSize.height)
-                        .scaleEffect(0.95 + 0.05 * dragProgress)
-                        .offset(y: 10 - 10 * dragProgress)
-                        .accessibilityHidden(true)
-                }
-
-                if let topID = model.cardIDs.first {
-                    let rotation = exitRotation != 0 ? exitRotation : (reduceMotion ? 0 : clampedRotation(for: dragOffset.width))
-                    let totalX = dragOffset.width + entryOffset
-                    let totalY = dragOffset.height
-                    let combinedOpacity = cardOpacity * entryOpacity
-
-                    ReviewCardView(
-                        id: topID,
-                        isTopCard: true,
-                        dragTranslationX: dragOffset.width,
-                        onDecide: { decision in
-                            decideWithAnimation(topID, as: decision)
-                        }
+                // De atrás hacia adelante, para que la primera quede encima.
+                ForEach(visibleIDs.reversed(), id: \.self) { id in
+                    stackCard(
+                        id: id,
+                        depth: visibleIDs.firstIndex(of: id) ?? 0,
+                        size: cardSize,
+                        dragProgress: dragProgress
                     )
-                    .frame(width: cardSize.width, height: cardSize.height)
-                    .rotationEffect(Angle.degrees(rotation))
-                    .offset(x: totalX, y: totalY)
-                    .opacity(combinedOpacity)
-                    .gesture(cardDragGesture(topID: topID))
                 }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -165,6 +141,33 @@ struct ReviewView: View {
                 model.updateCardSize(newSize, scale: displayScale)
             }
         }
+    }
+
+    /// Una tarjeta de la pila. `depth` 0 es la de arriba; todas usan los mismos modificadores
+    /// para no perder su identidad al cambiar de posición.
+    private func stackCard(id: String, depth: Int, size: CGSize, dragProgress: CGFloat) -> some View {
+        let isTop = depth == 0
+        let rotation = exitRotation != 0 ? exitRotation : (reduceMotion ? 0 : clampedRotation(for: dragOffset.width))
+        let backScale = 1.0 - 0.05 * CGFloat(depth) + 0.05 * dragProgress
+        let backOffsetY = 10 * CGFloat(depth) - 10 * dragProgress
+        let onDecide: ((Decision) -> Void)? = isTop ? { decideWithAnimation(id, as: $0) } : nil
+
+        return ReviewCardView(
+            id: id,
+            isTopCard: isTop,
+            dragTranslationX: isTop ? dragOffset.width : 0,
+            onDecide: onDecide
+        )
+        .frame(width: size.width, height: size.height)
+        .scaleEffect(isTop ? 1 : backScale)
+        .rotationEffect(Angle.degrees(isTop ? rotation : 0))
+        .offset(
+            x: isTop ? dragOffset.width + entryOffset : 0,
+            y: isTop ? dragOffset.height : backOffsetY
+        )
+        .opacity(isTop ? cardOpacity * entryOpacity : 1)
+        .gesture(cardDragGesture(topID: id), isEnabled: isTop)
+        .accessibilityHidden(!isTop)
     }
 
     // MARK: - Fila de botones
@@ -333,17 +336,21 @@ struct ReviewView: View {
         if reduceMotion {
             entryOffset = 0
             entryOpacity = 0
-            withAnimation(.easeIn(duration: 0.25)) {
-                entryOpacity = 1.0
-            } completion: {
-                model.isAnimatingExit = false
-            }
         } else {
-            let startX: CGFloat = previousDecision == .kept ? 400 : -400
-            entryOffset = startX
+            entryOffset = previousDecision == .kept ? 400 : -400
             entryOpacity = 1.0
-            withAnimation(.spring(response: 0.35, dampingFraction: 0.82)) {
+        }
+
+        // La foto deshecha es una vista nueva: primero debe dibujarse en su punto de partida
+        // (un cuadro) para que haya desde dónde animar la entrada.
+        Task {
+            try? await Task.sleep(for: .milliseconds(20))
+            let animation: Animation = reduceMotion
+                ? .easeIn(duration: 0.25)
+                : .spring(response: 0.35, dampingFraction: 0.82)
+            withAnimation(animation) {
                 entryOffset = 0
+                entryOpacity = 1.0
             } completion: {
                 model.isAnimatingExit = false
             }

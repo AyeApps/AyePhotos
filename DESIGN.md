@@ -159,7 +159,7 @@ Los mismos tokens que AyeKitchen (tabla del frontmatter, en `Assets.xcassets` co
 - **Se queda = éxito** (`success-soft` + `success-text`, ícono corazón). Verde solo para esto.
 - **Por borrar = advertencia** (`warning-soft` + `warning-text`, ícono ✕). No es rojo a propósito: todavía no se borra nada.
 - **Peligro** (`danger-soft` #FDECEA + `danger-text` #A8261B, 6.6:1): **solo** el botón "Borrar todas", "Borrar esta foto" y el resultado de un borrado. Nunca en Revisar.
-- **Amor** (`love` #E0405E + `love-soft` #FDE8EC): **solo** el corazón del splash y su brillo. La app es un regalo; esta es la única excepción a "el rojo solo donde se borra".
+- **Amor** (`love` #E0405E + `love-soft` #FDE8EC): **solo** el corazón del splash y su brillo. Es el símbolo de la app; esta es la única excepción a "el rojo solo donde se borra".
 - Fondo `canvas-background`, tarjetas `surface-card`, textos `ink-primary` / `ink-muted` (gris más claro permitido para texto), bordes `border-line`.
 
 ### Named Rules
@@ -190,7 +190,7 @@ Tarjeta de Revisar y contenedores 16–24 pt; botón principal 18 pt; botones de
 
 ### Tarjeta de Revisar (componente firma)
 
-Foto a lo ancho (con márgenes de 20 pt), alto casi completo, radio 24, la foto llena la tarjeta. Abajo, sobre la foto, una franja con material del sistema con la fecha ("12 de marzo de 2024") y, si aplica, chips "Favorita" o "Captura". Al arrastrar, la tarjeta sigue al dedo y gira un poco (máx. ~12°); aparece el sello de la decisión (`DecisionChip` grande) en la esquina contraria al movimiento, con opacidad según la distancia. Detrás se asoman 2 tarjetas más, un poco más chicas.
+Foto a lo ancho (con márgenes de 20 pt), alto casi completo, radio 24, la foto llena la tarjeta. Abajo, sobre la foto, una franja sólida `surface-card` con la fecha ("12 de marzo de 2024") y, si aplica, chips "Favorita" o "Captura". Al arrastrar, la tarjeta sigue al dedo y gira un poco (máx. ~12°); aparece el sello de la decisión (`DecisionChip` grande) en la esquina contraria al movimiento, con opacidad según la distancia. Detrás se asoman 2 tarjetas más, un poco más chicas.
 
 Debajo: dos `DecisionCircleButton` (✕ Por borrar a la izquierda, corazón Se queda a la derecha) y entre ellos el contador "Te faltan 1,284". "Deshacer" en la barra de navegación.
 
@@ -212,7 +212,7 @@ Una tarjeta crema protagonista ("Liberaste 1.8 GB" + una equivalencia divertida)
 
 ### Splash (componente firma)
 
-Fondo `canvas-background` (igual que la pantalla de arranque del sistema, para que no haya salto de color). Al centro, el símbolo de la app: dos tarjetas redondas apiladas (`accent-soft-strong` atrás, `accent-fill` adelante) que se abren en abanico a los lados y dejan ver un corazón `love` que late dos veces sobre un brillo `love-soft`. Debajo, "Con ♥ para mi amor" en Title 2 heavy (el ♥ es `heart.fill` en `love`, en línea con el texto) y "AyePhotos" en Footnote heavy `ink-muted`. Dura ~2 s, se salta tocando y se funde con la app.
+Fondo `canvas-background` (igual que la pantalla de arranque del sistema, para que no haya salto de color). Al centro, el símbolo de la app: dos tarjetas redondas apiladas (`accent-soft-strong` atrás, `accent-fill` adelante) que se abren en abanico a los lados y dejan ver un corazón `love` que late una vez sobre un brillo `love-soft`. Debajo, "AyePhotos" en Title 2 heavy y "Limpia tus fotos deslizando" en Subheadline `ink-secondary`. Dura menos de 1 s, se salta tocando y se funde con la app.
 
 ### Tutorial del primer inicio
 

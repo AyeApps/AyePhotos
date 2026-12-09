@@ -31,12 +31,23 @@ struct PhotoViewer: View {
         decisions.ids(decision)
     }
 
+    /// Solo las páginas cercanas: la actual y hasta dos a cada lado, en el orden de la lista.
+    private func pageWindow(of ids: [String]) -> [String] {
+        // Si la actual acaba de salir de la lista, se muestran las primeras mientras se elige otra.
+        guard let index = ids.firstIndex(of: currentID) else { return Array(ids.prefix(3)) }
+        let lower = max(0, index - 2)
+        let upper = min(ids.count, index + 3)
+        return Array(ids[lower..<upper])
+    }
+
     var body: some View {
+        let ids = liveIDs
+
         VStack(spacing: 0) {
             topBar
 
             TabView(selection: $currentID) {
-                ForEach(liveIDs, id: \.self) { id in
+                ForEach(pageWindow(of: ids), id: \.self) { id in
                     AssetImage(id: id, mode: .fit)
                         .tag(id)
                 }
@@ -51,7 +62,7 @@ struct PhotoViewer: View {
                 singlePhotoBytes = await AssetBytes.total(of: [currentID])
             }
         }
-        .onChange(of: liveIDs) { _, newIDs in
+        .onChange(of: ids) { _, newIDs in
             if newIDs.isEmpty {
                 dismiss()
             } else if !newIDs.contains(currentID) {

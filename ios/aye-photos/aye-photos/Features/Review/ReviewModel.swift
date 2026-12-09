@@ -68,7 +68,7 @@ final class ReviewModel {
 
     private func syncPrefetch() {
         guard let appModel else { return }
-        let nextIDs = Set(cardIDs.prefix(6))
+        let nextIDs = Set(cardIDs.prefix(4))
         let toStop = prefetchedIDs.subtracting(nextIDs)
         let toStart = nextIDs.subtracting(prefetchedIDs)
 
