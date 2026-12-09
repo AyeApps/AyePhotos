@@ -32,6 +32,9 @@ Lo que se ve dentro de la app (hoja de Novedades) vive aparte, en `WhatsNew.json
 ### Avisos
 - Preparado pero apagado hasta tener servidor: avisos remotos y aviso de actualización.
 
+### Correcciones
+- Los botones y la pestaña activa ya se ven en el naranja de la app, no en azul.
+
 ## 1.0 (2026-10-27)
 
 Primera versión.
