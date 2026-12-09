@@ -4,6 +4,10 @@ import SwiftUI
 struct AyePhotosApp: App {
     @State private var model = AppModel()
 
+    init() {
+        PhotoTips.configure()
+    }
+
     var body: some Scene {
         WindowGroup {
             RootView()

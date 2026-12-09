@@ -12,6 +12,7 @@ struct SettingsView: View {
 
     @AppStorage(AppTheme.storageKey) private var themeRaw = AppTheme.system.rawValue
     @State private var showsNoMailAlert = false
+    @State private var showsTipsResetAlert = false
 
     var body: some View {
         NavigationStack {
@@ -79,6 +80,19 @@ struct SettingsView: View {
 
     private var helpSection: some View {
         Section("Ayuda") {
+            Button {
+                PhotoTips.requestResetOnNextLaunch()
+                showsTipsResetAlert = true
+            } label: {
+                Text("Volver a ver los consejos")
+                    .foregroundStyle(.inkPrimary)
+            }
+            .alert("Consejos", isPresented: $showsTipsResetAlert) {
+                Button("Aceptar", role: .cancel) {}
+            } message: {
+                Text("Los consejos aparecerán la próxima vez que se abra la app.")
+            }
+
             Button {
                 contactSupport()
             } label: {

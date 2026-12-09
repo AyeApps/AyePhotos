@@ -1,4 +1,5 @@
 import SwiftUI
+import TipKit
 
 /// Lista de fotos por borrar con tarjeta de borrado masivo y cuadrícula.
 struct FlaggedView: View {
@@ -15,6 +16,8 @@ struct FlaggedView: View {
     @State private var deletionErrorMessage: String?
     @State private var showErrorAlert = false
 
+    private let lastLookTip = FlaggedLastLookTip()
+
     private var ids: [String] {
         decisions.ids(.flagged)
     }
@@ -23,18 +26,28 @@ struct FlaggedView: View {
         NavigationStack {
             Group {
                 if ids.isEmpty {
-                    ContentUnavailableView(
-                        "Nada por borrar",
-                        systemImage: "trash",
-                        description: Text("Aquí aparecen las fotos deslizadas a la izquierda en Revisar. Nada se borra sin confirmación.")
-                    )
+                    ContentUnavailableView {
+                        Label("Nada por borrar", systemImage: "trash")
+                    } description: {
+                        Text("Aquí aparecen las fotos deslizadas a la izquierda en Revisar. Nada se borra sin confirmación.")
+                    } actions: {
+                        Button("Ir a Revisar") {
+                            RemoteRoutes.shared.pending = "review"
+                        }
+                        .buttonStyle(.photosPrimary)
+                        .padding(.horizontal, Spacing.xxl)
+                    }
                 } else {
                     ScrollView {
                         VStack(alignment: .leading, spacing: Spacing.lg) {
                             deleteCard(for: ids)
                                 .padding(.horizontal, Spacing.xl)
 
+                            TipView(lastLookTip)
+                                .padding(.horizontal, Spacing.xl)
+
                             PhotoGrid(ids: ids, decision: .flagged) { id in
+                                lastLookTip.invalidate(reason: .actionPerformed)
                                 viewerTarget = PhotoViewerItem(id: id)
                             }
                         }

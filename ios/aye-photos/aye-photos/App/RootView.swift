@@ -1,5 +1,4 @@
 import SwiftUI
-import UIKit
 
 /// Hoja que RootView puede presentar (nunca dos a la vez).
 private enum RootSheet: Identifiable {
@@ -113,7 +112,7 @@ struct RootView: View {
     /// Único lugar que decide qué hoja sale. Solo con las pestañas a la vista y sin otra hoja abierta.
     /// Prioridad: aviso crítico, versión nueva, Novedades, aviso normal.
     private func evaluateSheet() {
-        guard isInsideApp, activeSheet == nil, !isPresentingAnything else { return }
+        guard isInsideApp, activeSheet == nil, !ReviewPrompt.isSheetOpen else { return }
 
         // Lo que se pidió con el botón de un aviso va primero. Las pestañas las atiende MainTabView.
         switch RemoteRoutes.shared.pending {
@@ -153,14 +152,6 @@ struct RootView: View {
         presentedMessageIDs.insert(message.id)
         MessageStore.shared.markShown(message.id)
         activeSheet = .message(message)
-    }
-
-    /// Hay una hoja, visor o diálogo abierto por alguna pantalla (por ejemplo, Ajustes).
-    private var isPresentingAnything: Bool {
-        UIApplication.shared.connectedScenes
-            .compactMap { $0 as? UIWindowScene }
-            .flatMap(\.windows)
-            .contains { $0.rootViewController?.presentedViewController != nil }
     }
 
     @ViewBuilder

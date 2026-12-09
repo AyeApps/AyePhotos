@@ -18,6 +18,7 @@ struct StatsView: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: Spacing.section) {
+                    FirstStepsCard()
                     heroCard
                     phoneStorageSection
                     progressSection

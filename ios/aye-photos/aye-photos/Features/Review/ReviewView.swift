@@ -1,4 +1,6 @@
+import StoreKit
 import SwiftUI
+import TipKit
 
 /// Revisar: pila de tarjetas de fotos pendientes para decidir si se quedan o van a Por borrar.
 struct ReviewView: View {
@@ -6,9 +8,18 @@ struct ReviewView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Environment(\.displayScale) private var displayScale
+    @Environment(\.requestReview) private var requestReview
 
     @State private var model = ReviewModel()
     @State private var showsSettings = false
+    /// La petición de reseña que está esperando su turno.
+    @State private var reviewRequestTask: Task<Void, Never>?
+
+    private let undoTip = UndoTip()
+
+    private var canOfferUndoTip: Bool {
+        appModel.decisions.stats.swipeCount > 0 && appModel.decisions.canUndo
+    }
 
     // Estados del gesto de arrastre y animaciones
     @State private var dragOffset: CGSize = .zero
@@ -43,6 +54,7 @@ struct ReviewView: View {
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
                     undoButton
+                        .popoverTip(undoTip, arrowEdge: .top)
                 }
                 ToolbarItem(placement: .topBarTrailing) {
                     settingsButton
@@ -59,6 +71,9 @@ struct ReviewView: View {
             .onAppear {
                 handleAppear()
             }
+            .onChange(of: canOfferUndoTip, initial: true) { _, canOffer in
+                UndoTip.canUndoSwipe = canOffer
+            }
             .onChange(of: appModel.pendingCount) { _, _ in
                 if model.cardIDs.isEmpty {
                     model.refresh()
@@ -68,6 +83,7 @@ struct ReviewView: View {
                 model.refresh()
             }
             .onDisappear {
+                cancelReviewRequest()
                 model.stopPrefetch()
             }
         }
@@ -321,6 +337,7 @@ struct ReviewView: View {
                 exitRotation = 0
                 sensoryDecisionTrigger.toggle()
                 model.isAnimatingExit = false
+                scheduleReviewRequestIfDue()
             }
         } else {
             let isRight = decision == .kept
@@ -341,8 +358,31 @@ struct ReviewView: View {
                 exitRotation = 0
                 sensoryDecisionTrigger.toggle()
                 model.isAnimatingExit = false
+                scheduleReviewRequestIfDue()
             }
         }
+    }
+
+    // MARK: - Reseña
+
+    /// Después de un deslizamiento: si toca pedir la reseña, espera 1.5 s y la pide,
+    /// salvo que en ese momento haya una hoja abierta (se intenta en otro deslizamiento).
+    private func scheduleReviewRequestIfDue() {
+        guard reviewRequestTask == nil,
+              ReviewPrompt.shouldRequest(swipeCount: appModel.decisions.stats.swipeCount) else { return }
+        reviewRequestTask = Task {
+            try? await Task.sleep(for: .milliseconds(1500))
+            guard !Task.isCancelled else { return }
+            reviewRequestTask = nil
+            guard !showsSettings, !ReviewPrompt.isSheetOpen else { return }
+            ReviewPrompt.markRequested()
+            requestReview()
+        }
+    }
+
+    private func cancelReviewRequest() {
+        reviewRequestTask?.cancel()
+        reviewRequestTask = nil
     }
 
     // MARK: - Deshacer
@@ -352,6 +392,8 @@ struct ReviewView: View {
         guard let lastID = appModel.decisions.undoStack.last else { return }
         let previousDecision = appModel.decisions.decision(for: lastID) ?? .kept
         guard let undoneID = appModel.decisions.undoLastSwipe() else { return }
+        cancelReviewRequest()
+        undoTip.invalidate(reason: .actionPerformed)
 
         model.isAnimatingExit = true
         model.restoreUndone(id: undoneID)

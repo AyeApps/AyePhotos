@@ -1,9 +1,12 @@
 import SwiftUI
+import TipKit
 
 /// Lista de fotos que se quedan.
 struct KeptView: View {
     @Environment(DecisionStore.self) private var decisions
     @State private var viewerTarget: PhotoViewerItem?
+
+    private let optionsTip = KeptOptionsTip()
 
     private var ids: [String] {
         decisions.ids(.kept)
@@ -13,11 +16,17 @@ struct KeptView: View {
         NavigationStack {
             Group {
                 if ids.isEmpty {
-                    ContentUnavailableView(
-                        "Todavía no hay fotos aquí",
-                        systemImage: "heart",
-                        description: Text("Aquí aparecen las fotos deslizadas a la derecha en Revisar.")
-                    )
+                    ContentUnavailableView {
+                        Label("Todavía no hay fotos aquí", systemImage: "heart")
+                    } description: {
+                        Text("Aquí aparecen las fotos deslizadas a la derecha en Revisar.")
+                    } actions: {
+                        Button("Ir a Revisar") {
+                            RemoteRoutes.shared.pending = "review"
+                        }
+                        .buttonStyle(.photosPrimary)
+                        .padding(.horizontal, Spacing.xxl)
+                    }
                 } else {
                     ScrollView {
                         VStack(alignment: .leading, spacing: Spacing.md) {
@@ -26,7 +35,11 @@ struct KeptView: View {
                                 .foregroundStyle(.inkMuted)
                                 .padding(.horizontal, Spacing.xl)
 
+                            TipView(optionsTip)
+                                .padding(.horizontal, Spacing.xl)
+
                             PhotoGrid(ids: ids, decision: .kept) { id in
+                                optionsTip.invalidate(reason: .actionPerformed)
                                 viewerTarget = PhotoViewerItem(id: id)
                             }
                         }
