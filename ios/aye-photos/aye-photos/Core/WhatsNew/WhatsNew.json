@@ -1,9 +1,20 @@
 [
   {
-    "version": "1.0",
+    "version": "1.2.0",
     "date": "2026-12-09",
-    "title": "Primera versión",
+    "title": "Más ligera y con ayudas",
     "showOnUpdate": true,
+    "items": [
+      { "icon": "bolt", "title": "Más rápida", "body": "Abrir la app y deslizar es más fluido, incluso con miles de fotos." },
+      { "icon": "gearshape", "title": "Ajustes", "body": "Con el engrane en Revisar se cambia el tema o se contacta a soporte." },
+      { "icon": "lightbulb", "title": "Consejos y primeros pasos", "body": "Pequeñas ayudas en cada pantalla y una guía para empezar en Estadísticas." }
+    ]
+  },
+  {
+    "version": "1.0",
+    "date": "2026-10-27",
+    "title": "Primera versión",
+    "showOnUpdate": false,
     "items": [
       { "icon": "hand.draw", "title": "Limpiar deslizando", "body": "A la derecha, la foto se queda. A la izquierda, pasa a Por borrar." },
       { "icon": "checkmark.shield", "title": "Nada se borra sin confirmación", "body": "Después de borrar, hay 30 días para recuperar las fotos en Eliminado recientemente de Fotos." },
