@@ -30,7 +30,7 @@ struct SplashView: View {
             finish()
         }
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("AyePhotos. Limpia tus fotos deslizando")
+        .accessibilityLabel("AyePhotos. Limpieza de fotos al deslizar")
         .sensoryFeedback(.impact(weight: .light), trigger: isBeating) { _, beating in
             beating
         }
@@ -50,7 +50,7 @@ struct SplashView: View {
                 .font(.title2.weight(.heavy))
                 .foregroundStyle(.inkPrimary)
 
-            Text("Limpia tus fotos deslizando")
+            Text("Limpieza de fotos al deslizar")
                 .font(.subheadline)
                 .foregroundStyle(.inkSecondary)
         }

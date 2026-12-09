@@ -83,8 +83,11 @@ struct PhotoViewer: View {
             }
             Button("Cancelar", role: .cancel) { }
         } message: {
-            let sizeText = singlePhotoBytes.map { Bytes.format($0) } ?? "espacio"
-            Text("Liberas aproximadamente \(sizeText). Después iOS te pedirá confirmar.")
+            if let bytes = singlePhotoBytes {
+                Text("Se liberan aproximadamente \(Bytes.format(bytes)). Después, iOS pedirá confirmación.")
+            } else {
+                Text("Se liberará espacio. Después, iOS pedirá confirmación.")
+            }
         }
         .alert("No se pudieron borrar", isPresented: $showErrorAlert) {
             Button("Aceptar", role: .cancel) { }

@@ -16,7 +16,7 @@ struct KeptView: View {
                     ContentUnavailableView(
                         "Todavía no hay fotos aquí",
                         systemImage: "heart",
-                        description: Text("Desliza a la derecha en Revisar las que quieras conservar.")
+                        description: Text("Aquí aparecen las fotos deslizadas a la derecha en Revisar.")
                     )
                 } else {
                     ScrollView {

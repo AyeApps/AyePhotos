@@ -26,7 +26,7 @@ struct FlaggedView: View {
                     ContentUnavailableView(
                         "Nada por borrar",
                         systemImage: "trash",
-                        description: Text("Lo que deslices a la izquierda en Revisar llega aquí. Nada se borra hasta que tú lo decidas.")
+                        description: Text("Aquí aparecen las fotos deslizadas a la izquierda en Revisar. Nada se borra sin confirmación.")
                     )
                 } else {
                     ScrollView {
@@ -67,8 +67,11 @@ struct FlaggedView: View {
                 }
                 Button("Cancelar", role: .cancel) { }
             } message: {
-                let sizeText = totalBytes.map { Bytes.format($0) } ?? "espacio"
-                Text("Liberas aproximadamente \(sizeText). Después iOS te pedirá confirmar.")
+                if let bytes = totalBytes {
+                    Text("Se liberan aproximadamente \(Bytes.format(bytes)). Después, iOS pedirá confirmación.")
+                } else {
+                    Text("Se liberará espacio. Después, iOS pedirá confirmación.")
+                }
             }
             .alert("No se pudieron borrar", isPresented: $showErrorAlert) {
                 Button("Aceptar", role: .cancel) { }
@@ -139,7 +142,7 @@ struct FlaggedView: View {
             .buttonStyle(.photosDestructive)
             .disabled(isDeleting)
 
-            Text("Se van a Eliminado recientemente de Fotos por 30 días. Ahí puedes recuperarlas.")
+            Text("Las fotos pasan a Eliminado recientemente, en Fotos, y se pueden recuperar durante 30 días.")
                 .font(.footnote)
                 .foregroundStyle(.inkMuted)
         }

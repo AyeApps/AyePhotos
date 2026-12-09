@@ -17,22 +17,22 @@ struct AccessView: View {
                     .accessibilityHidden(true)
 
                 VStack(alignment: .leading, spacing: Spacing.md) {
-                    Text("Limpia tus fotos deslizando")
+                    Text("Limpieza de fotos al deslizar")
                         .font(.largeTitle.weight(.heavy))
-                    Text("Desliza a la derecha lo que se queda y a la izquierda lo que sobra. Nada se borra hasta que tú lo confirmes en Por borrar.")
+                    Text("A la derecha, las fotos que se conservan; a la izquierda, las que sobran. Nada se borra sin confirmación en Por borrar.")
                         .font(.body)
                         .foregroundStyle(.inkMuted)
                 }
 
                 VStack(alignment: .leading, spacing: Spacing.md) {
                     point("hand.draw", "Derecha: se queda. Izquierda: por borrar.")
-                    point("arrow.uturn.backward", "¿Te equivocaste? Lo deshaces o lo mueves después.")
-                    point("lock", "Tus fotos nunca salen de tu teléfono.")
+                    point("arrow.uturn.backward", "Cada decisión se puede deshacer o cambiar después.")
+                    point("lock", "Las fotos nunca salen del teléfono.")
                 }
                 .softCard()
 
                 if library.access == .denied {
-                    Text("No le diste acceso a tus fotos. Puedes cambiarlo en Ajustes › AyePhotos › Fotos.")
+                    Text("Sin acceso a las fotos. El permiso se cambia en Ajustes › AyePhotos › Fotos.")
                         .font(.callout)
                         .foregroundStyle(.inkMuted)
                     Button("Abrir Ajustes") {
@@ -40,7 +40,7 @@ struct AccessView: View {
                     }
                     .buttonStyle(.photosPrimary)
                 } else {
-                    Button("Dar acceso a mis fotos") {
+                    Button("Permitir acceso a Fotos") {
                         Task { await library.requestAccess() }
                     }
                     .buttonStyle(.photosPrimary)

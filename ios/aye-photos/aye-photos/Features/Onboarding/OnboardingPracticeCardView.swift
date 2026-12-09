@@ -54,7 +54,7 @@ struct OnboardingPracticeCardView: View {
         ),
         PracticeCardItem(
             id: 3,
-            title: "Tu foto favorita",
+            title: "Una foto favorita",
             systemImage: "heart.fill",
             targetDecision: .kept,
             iconTone: .love
@@ -477,19 +477,19 @@ struct OnboardingPracticeCardView: View {
 
     private func updateHint() {
         if currentIndex >= cards.count {
-            hintText = "Así de fácil"
+            hintText = "Así funciona"
             return
         }
 
         let currentCard = cards[currentIndex]
         if isWrongAttempt {
             hintText = currentCard.targetDecision == .kept
-                ? "Casi: esta va a la derecha"
-                : "Casi: esta va a la izquierda"
+                ? "Esta foto va a la derecha"
+                : "Esta foto va a la izquierda"
         } else {
             hintText = currentCard.targetDecision == .kept
-                ? "Esta se queda: deslízala a la derecha"
-                : "Esta sobra: deslízala a la izquierda"
+                ? "Foto para conservar: deslizar a la derecha"
+                : "Foto que sobra: deslizar a la izquierda"
         }
     }
 
@@ -508,7 +508,7 @@ struct OnboardingPracticeCardView: View {
                     Image(systemName: "checkmark.circle.fill")
                         .font(.largeTitle.weight(.bold))
                         .foregroundStyle(.accent)
-                    Text("¡Práctica lista!")
+                    Text("Práctica completada")
                         .font(.headline.weight(.heavy))
                         .foregroundStyle(.inkPrimary)
                 }
@@ -532,7 +532,7 @@ private struct PracticeCardItem: Identifiable, Equatable {
 
 #Preview("Paso 3 - Práctica") {
     @Previewable @State var isCompleted = false
-    @Previewable @State var hintText = "Esta se queda: deslízala a la derecha"
+    @Previewable @State var hintText = "Foto para conservar: deslizar a la derecha"
 
     VStack(spacing: 20) {
         Text(hintText)
@@ -549,7 +549,7 @@ private struct PracticeCardItem: Identifiable, Equatable {
 
 #Preview("Paso 3 - Accesibilidad") {
     @Previewable @State var isCompleted = false
-    @Previewable @State var hintText = "Esta se queda: deslízala a la derecha"
+    @Previewable @State var hintText = "Foto para conservar: deslizar a la derecha"
 
     VStack(spacing: 20) {
         Text(hintText)

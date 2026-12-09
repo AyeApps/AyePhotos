@@ -90,14 +90,14 @@ struct ReviewView: View {
     private var reviewContentView: some View {
         VStack(spacing: Spacing.md) {
             if appModel.library.access == .limited {
-                Text("Solo ves las fotos que elegiste compartir.")
+                Text("Solo aparecen las fotos compartidas con la app.")
                     .font(.footnote)
                     .foregroundStyle(.inkMuted)
                     .padding(.top, Spacing.xs)
             }
 
             if appModel.decisions.stats.swipeCount == 0 {
-                Text("Derecha se queda. Izquierda va a Por borrar.")
+                Text("Derecha: se queda. Izquierda: por borrar.")
                     .font(.footnote.weight(.medium))
                     .foregroundStyle(.inkMuted)
                     .padding(.top, Spacing.xs)
@@ -218,7 +218,7 @@ struct ReviewView: View {
     private var pendingCounterText: some View {
         let count = appModel.pendingCount
         let formatted = count.formatted(.number.locale(Locale(identifier: "es_MX")))
-        return Text("Te faltan \(formatted)")
+        return Text("Pendientes: \(formatted)")
             .font(.subheadline.weight(.heavy))
             .foregroundStyle(.inkMuted)
     }
@@ -227,15 +227,15 @@ struct ReviewView: View {
 
     private var emptyStateView: some View {
         ContentUnavailableView {
-            Label("Revisaste todo", systemImage: "checkmark.seal")
+            Label("Todo revisado", systemImage: "checkmark.seal")
         } description: {
             VStack(spacing: Spacing.sm) {
-                Text("Cuando tomes más fotos aparecerán aquí.")
+                Text("Las fotos nuevas aparecerán aquí.")
                 let flaggedCount = appModel.decisions.count(.flagged)
                 if flaggedCount > 0 {
                     let formattedFlagged = flaggedCount.formatted(.number.locale(Locale(identifier: "es_MX")))
                     let photoWord = flaggedCount == 1 ? "foto" : "fotos"
-                    Text("Tienes \(formattedFlagged) \(photoWord) en Por borrar.")
+                    Text("Hay \(formattedFlagged) \(photoWord) en Por borrar.")
                         .font(.subheadline)
                         .foregroundStyle(.inkMuted)
                 }

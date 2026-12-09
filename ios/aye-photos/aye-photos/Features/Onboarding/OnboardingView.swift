@@ -4,7 +4,7 @@ import SwiftUI
 /// Paso 1: Bienvenida con símbolo fanned
 /// Paso 2: Cómo funciona con tarjeta que se mece
 /// Paso 3: Práctica interactiva con 3 tarjetas simuladas
-/// Paso 4: Nada se borra sin ti (explicación de Por borrar y 30 días)
+/// Paso 4: Nada se borra sin confirmación (explicación de Por borrar y 30 días)
 /// Paso 5: Permiso de fototeca con PhotoLibrary.requestAccess()
 struct OnboardingView: View {
     let onFinish: () -> Void
@@ -18,7 +18,7 @@ struct OnboardingView: View {
 
     // Estado del paso 3 (Práctica)
     @State private var isPracticeCompleted = false
-    @State private var practiceHint = "Esta se queda: deslízala a la derecha"
+    @State private var practiceHint = "Foto para conservar: deslizar a la derecha"
 
     // Estado del paso 5 (Permiso)
     @State private var isRequestingAccess = false
@@ -119,28 +119,28 @@ struct OnboardingView: View {
         case 1:
             stepLayout(
                 illustration: AnyView(step1Illustration),
-                title: "Vamos a limpiar tus fotos",
-                description: "Sin miedo y en ratitos. Te enseño cómo en un minuto."
+                title: "Cómo limpiar la fototeca",
+                description: "Una guía de un minuto para ordenar las fotos poco a poco y sin riesgos."
             )
         case 2:
             stepLayout(
                 illustration: AnyView(step2Illustration),
-                title: "Desliza para decidir",
-                description: "A la derecha lo que se queda. A la izquierda lo que sobra."
+                title: "Deslizar para decidir",
+                description: "A la derecha, la foto se conserva. A la izquierda, pasa a Por borrar."
             )
         case 3:
             step3PracticeBody
         case 4:
             stepLayout(
                 illustration: AnyView(step4Illustration),
-                title: "Nada se borra sin ti",
-                description: "Lo que deslizas a la izquierda espera en Por borrar. Solo se borra cuando tú tocas Borrar todas, y todavía tienes 30 días para recuperarlo en Fotos."
+                title: "Nada se borra sin confirmación",
+                description: "Las fotos deslizadas a la izquierda esperan en Por borrar. Se eliminan solo con Borrar todas y se pueden recuperar en Fotos durante 30 días."
             )
         case 5:
             stepLayout(
                 illustration: AnyView(step5Illustration),
-                title: "Tus fotos se quedan en tu teléfono",
-                description: "Para empezar necesito ver tus fotos. Nada se sube a internet."
+                title: "Las fotos se quedan en el teléfono",
+                description: "Para empezar se necesita acceso a las fotos. Nada se sube a internet."
             )
         default:
             EmptyView()
@@ -285,7 +285,7 @@ struct OnboardingView: View {
                     ProgressView()
                         .tint(.accentInk)
                 } else {
-                    Text("Dar acceso a mis fotos")
+                    Text("Permitir acceso a Fotos")
                 }
             }
             .buttonStyle(.photosPrimary)
@@ -425,7 +425,7 @@ private struct HowItWorksIllustration: View {
         .foregroundStyle(.inkPrimary)
 }
 
-#Preview("Paso 4: Nada se borra sin ti") {
+#Preview("Paso 4: Nada se borra sin confirmación") {
     OnboardingView(initialStep: 4) {}
         .environment(PhotoLibrary(previewIDs: [], access: .notDetermined))
         .fontDesign(.rounded)

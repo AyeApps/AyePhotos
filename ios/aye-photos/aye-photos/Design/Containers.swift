@@ -9,7 +9,7 @@ extension View {
             .background(.accentSoft, in: .rect(cornerRadius: Radius.card))
     }
 
-    /// Título de sección dentro de una pantalla ("Tu teléfono", "Lo que llevas").
+    /// Título de sección dentro de una pantalla ("El teléfono", "Avance").
     func sectionTitleStyle() -> some View {
         font(.title3.weight(.heavy))
             .foregroundStyle(.inkPrimary)

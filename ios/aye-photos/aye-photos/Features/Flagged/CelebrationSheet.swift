@@ -24,13 +24,13 @@ struct CelebrationSheet: View {
                 .accessibilityHidden(true)
 
             VStack(spacing: Spacing.sm) {
-                Text("Liberaste \(Bytes.format(bytes))")
+                Text("Espacio liberado: \(Bytes.format(bytes))")
                     .font(.largeTitle.weight(.heavy))
                     .monospacedDigit()
                     .foregroundStyle(.inkPrimary)
                     .multilineTextAlignment(.center)
 
-                Text(count == 1 ? "Borraste 1 foto." : "Borraste \(count) fotos.")
+                Text(count == 1 ? "1 foto borrada." : "\(count) fotos borradas.")
                     .font(.body)
                     .foregroundStyle(.inkSecondary)
                     .multilineTextAlignment(.center)

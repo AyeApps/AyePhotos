@@ -43,7 +43,7 @@ struct StatsView: View {
     private var heroCard: some View {
         VStack(alignment: .leading, spacing: Spacing.xs) {
             if stats.deletedBytes > 0 {
-                Text("Liberaste")
+                Text("Espacio liberado")
                     .font(.subheadline.weight(.heavy))
                     .foregroundStyle(.accentTextDeep)
                 Text(Bytes.format(stats.deletedBytes))
@@ -56,10 +56,10 @@ struct StatsView: View {
                         .foregroundStyle(.inkOnSoft)
                 }
             } else {
-                Text("Todavía no liberas espacio")
+                Text("Aún no hay espacio liberado")
                     .font(.headline.weight(.heavy))
                     .foregroundStyle(.accentTextDeep)
-                Text("Cuando borres lo de Por borrar, aquí verás cuánto te ahorraste.")
+                Text("Al borrar las fotos de Por borrar, aquí aparece el espacio recuperado.")
                     .font(.callout)
                     .foregroundStyle(.inkOnSoft)
             }
@@ -72,36 +72,36 @@ struct StatsView: View {
         if videoMinutes >= 1 {
             let countFormatted = videoMinutes.formatted(.number.locale(Locale(identifier: "es_MX")))
             return videoMinutes == 1
-                ? "Es como 1 minuto de video en 4K"
-                : "Es como \(countFormatted) minutos de video en 4K"
+                ? "Equivale a 1 minuto de video en 4K"
+                : "Equivale a \(countFormatted) minutos de video en 4K"
         }
 
         let apps = Bytes.Equivalent.apps.count(in: bytes)
         if apps >= 1 {
             let countFormatted = apps.formatted(.number.locale(Locale(identifier: "es_MX")))
             return apps == 1
-                ? "Es como 1 app"
-                : "Es como \(countFormatted) apps"
+                ? "Equivale a 1 app"
+                : "Equivale a \(countFormatted) apps"
         }
 
         let songs = Bytes.Equivalent.songs.count(in: bytes)
         if songs >= 1 {
             let countFormatted = songs.formatted(.number.locale(Locale(identifier: "es_MX")))
             return songs == 1
-                ? "Es como 1 canción"
-                : "Es como \(countFormatted) canciones"
+                ? "Equivale a 1 canción"
+                : "Equivale a \(countFormatted) canciones"
         }
 
         return nil
     }
 
-    // MARK: - Sección: Tu teléfono
+    // MARK: - Sección: El teléfono
 
     @ViewBuilder
     private var phoneStorageSection: some View {
         if let storage = model.storage {
             VStack(alignment: .leading, spacing: Spacing.md) {
-                Text("Tu teléfono")
+                Text("El teléfono")
                     .sectionTitleStyle()
 
                 VStack(spacing: Spacing.sm) {
@@ -117,7 +117,7 @@ struct StatsView: View {
                     StorageRow(
                         title: "En Por borrar ahora",
                         bytes: model.flaggedBytes,
-                        chipText: (model.flaggedBytes ?? 0) > 0 ? "Puedes liberarlo" : nil
+                        chipText: (model.flaggedBytes ?? 0) > 0 ? "Se puede liberar" : nil
                     )
                 }
             }
@@ -165,11 +165,11 @@ struct StatsView: View {
         }
     }
 
-    // MARK: - Sección: Lo que llevas
+    // MARK: - Sección: Avance
 
     private var progressSection: some View {
         VStack(alignment: .leading, spacing: Spacing.md) {
-            Text("Lo que llevas")
+            Text("Avance")
                 .sectionTitleStyle()
 
             RowGroup {
@@ -198,7 +198,7 @@ struct StatsView: View {
                     tone: .success
                 )
                 StatRow(
-                    title: "Te faltan por revisar",
+                    title: "Pendientes por revisar",
                     value: appModel.pendingCount.formatted(.number.locale(Locale(identifier: "es_MX"))),
                     systemImage: "rectangle.stack",
                     tone: .neutral
@@ -243,7 +243,7 @@ struct StatsView: View {
                 }
                 if stats.biggestCleanupBytes > 0 {
                     StatRow(
-                        title: "Tu limpieza más grande",
+                        title: "Limpieza más grande",
                         value: Bytes.format(stats.biggestCleanupBytes),
                         systemImage: "sparkles",
                         tone: .accent
@@ -252,11 +252,11 @@ struct StatsView: View {
                 if stats.swipeCount > 0 {
                     let keptPct = Int((Double(stats.keptSwipes) / Double(stats.swipeCount) * 100).rounded())
                     StatRow(
-                        title: "Te quedas con",
+                        title: "Fotos conservadas",
                         value: "\(keptPct) %",
                         systemImage: "heart.text.square",
                         tone: .success,
-                        accessibilityValueDescription: "Te quedas con \(keptPct) % de lo que ves"
+                        accessibilityValueDescription: "Se conserva el \(keptPct) % de las fotos revisadas"
                     )
                 }
                 if let firstSwipeAt = stats.firstSwipeAt {
